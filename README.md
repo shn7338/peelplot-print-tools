@@ -66,6 +66,14 @@ CSV and TSV inputs support 200 product rows, 1,000 copies in total and a 96 KiB 
 | [Play the daily ferry puzzle](https://peelplot.pages.dev/lantern-ferry?puzzle=daily) | A river crossing puzzle with an optional printable solution. |
 | [Try four night crossings](https://peelplot.pages.dev/night-routes) | Four illustrated puzzles with extra rules. [A4 lessons](https://peelplot.pages.dev/assets/night-lessons-a4.pdf) and [US Letter lessons](https://peelplot.pages.dev/assets/night-lessons-letter.pdf) include answers. |
 
+## Print a tabletop encounter
+
+[![Token Press with two numbered fox scouts, a mushroom and an owl](examples/token-press.png)](https://peelplot.pages.dev/token-maker)
+
+[Print nine tokens](examples/nine-tokens.pdf) · [Matching encounter tracker](examples/encounter-tracker.pdf) · [Customize in Token Press](https://peelplot.pages.dev/token-maker)
+
+The two US Letter sheets use the same roster. Numbering starts again for each group, so **Fox scout 2** and **Night owl 2** have separate rows. Print at 100% and check the 50 mm rule. The figures are one inch across. For A4, select A4 in the editor and export the sheet and tracker from the same roster. For online play, select a single figure and save a transparent PNG.
+
 ## Browser agents and local scripts
 
 For an agent that supports local skills, [SKILL.md](SKILL.md) describes how to plan a print run with this calculator. The skill uses the files in this repository. It can calculate a yield without opening a website or reading your images.

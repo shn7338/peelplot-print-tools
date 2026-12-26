@@ -41,6 +41,8 @@ node batch.mjs a4 examples/inventory.csv my-labels.pdf
 - 小店可以[比较两种排版的成本](https://peelplot.pages.dev/sticker-cost-calculator?count=15&compare=20)，也可以下载[免费樱桃感谢贴](https://peelplot.pages.dev/free-printable-thank-you-stickers)。
 - 桌游可用[编号棋子制作器](https://peelplot.pages.dev/token-maker)，免费版可排 8 组、共 24 枚。还可试玩[每日渡河谜题](https://peelplot.pages.dev/lantern-ferry?puzzle=daily)和[夜航四关](https://peelplot.pages.dev/night-routes)，附带[可打印教学卡和答案](https://peelplot.pages.dev/assets/night-lessons-a4.pdf)。
 
+[九枚棋子 PDF](examples/nine-tokens.pdf) 和[对应的遭遇记录表](examples/encounter-tracker.pdf)可直接试印。每组单独编号，记录时要同时看名称和编号。示例为美式信纸，按 100% 打印，核对下方 50 毫米标尺。使用 A4 时请在[工具页](https://peelplot.pages.dev/token-maker)改纸型后重新导出两张表。
+
 ## 给浏览器 Agent 和本地脚本
 
 支持本地技能的 Agent 可以查看 [SKILL.md](SKILL.md)，按成品尺寸和间距计算用纸张数。运行时保留整个仓库即可，无需读取用户的图片。
