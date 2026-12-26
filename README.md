@@ -60,6 +60,7 @@ CSV and TSV inputs support 200 product rows, 1,000 copies in total and a 96 KiB 
 | [Fit an image into a print box](https://peelplot.pages.dev/print-size-calculator) | Fitted size and effective PPI. A 1200 × 900 image in a 4 × 4 inch box prints at 4 × 3 inches and 300 PPI. |
 | [Compare print costs](https://peelplot.pages.dev/sticker-cost-calculator?count=15&compare=20) | Sheets, spares and unit cost for two different yields. Replace the example prices with your own. |
 | [Diagnose a small print](https://peelplot.pages.dev/printer-calibration) | A 100 mm calibration square and a check for unequal scaling. |
+| [Align card fronts and backs](https://peelplot.pages.dev/duplex-alignment-test) | A two-page target sheet and a second PDF to check the back-page offset. |
 | [Set bleed and a safe area](https://peelplot.pages.dev/sticker-bleed-calculator) | An SVG guide and minimum pixel dimensions. |
 | [Try a thank-you sticker](https://peelplot.pages.dev/free-printable-thank-you-stickers) | One cherry design as a transparent PNG or a ready-to-print PDF. |
 | [Print RPG tokens](https://peelplot.pages.dev/token-maker) | Up to 24 numbered figures in eight groups, a tracker PDF or a transparent PNG. |
@@ -73,6 +74,25 @@ CSV and TSV inputs support 200 product rows, 1,000 copies in total and a 96 KiB 
 [Print nine tokens](examples/nine-tokens.pdf) · [Matching encounter tracker](examples/encounter-tracker.pdf) · [Customize in Token Press](https://peelplot.pages.dev/token-maker)
 
 The two US Letter sheets use the same roster. Numbering starts again for each group, so **Fox scout 2** and **Night owl 2** have separate rows. Print at 100% and check the 50 mm rule. The figures are one inch across. For A4, select A4 in the editor and export the sheet and tracker from the same roster. For online play, select a single figure and save a transparent PNG.
+
+## Fix a double-sided print
+
+If a card back lands outside the trim line, print a single test sheet before changing the layout. Each PDF has two pages. Use portrait orientation, actual size and the same flip edge as the file.
+
+| Paper | Turn like a book | Turn like a calendar |
+| --- | --- | --- |
+| A4 | [Long edge](examples/peelplot-a4-long-base.pdf) | [Short edge](examples/peelplot-a4-short-base.pdf) |
+| US Letter | [Long edge](examples/peelplot-letter-long-base.pdf) | [Short edge](examples/peelplot-letter-short-base.pdf) |
+
+Hold the **grids toward you**, upright, with light behind the sheet. Check the 100 mm bars on both faces. Each small square measures 1 mm. Write down the front dot’s position relative to the centre of each grid, A to D. Count right and down as positive. Use a period for decimals and a comma between X and Y.
+
+```sh
+node print.mjs duplex 1,-0.5 1.5,-0.5 2,-0.5 1.5,-0.5
+```
+
+The example calls for moving the back 1.5 mm right and 0.5 mm up. Append four more pairs from a second unadjusted print to compare feeding. The calculation centres the measured range on each axis and rounds to 0.1 mm. A remaining miss above 0.5 mm, or a change above 0.5 mm at one corner between sheets, returns `variable`. A shift over 4 mm returns `range`. In either case, check your printer before choosing an offset.
+
+Use the [verification PDF tool](https://peelplot.pages.dev/duplex-alignment-test) to test the offset. It moves the back targets for you. Apply the shift just once when laying out your actual cards.
 
 ## Browser agents and local scripts
 

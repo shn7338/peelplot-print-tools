@@ -35,6 +35,25 @@ node batch.mjs a4 examples/inventory.csv my-labels.pdf
 
 纸型可选 `a4`、`letter`、`narrow`、`cut`。两种美式信纸都是 30 格，横向间距分别为 2.75 和 2.7335 英寸。先用普通纸按 100% 打印，核对标签位置，抽扫条码再批量打印。输入限 96 KiB、200 行商品和 1,000 枚标签。SKU 使用可打印 ASCII 字符。PDF 含有商品信息，请自行妥善保管。
 
+## 双面打印对不齐
+
+卡牌或游戏棋子的正反面有偏移时，先按实际大小、纵向、双面打印一张。选择和打印设置相同的翻边方式。
+
+| 纸张 | 像翻书一样左右翻 | 像台历一样上下翻 |
+| --- | --- | --- |
+| A4 | [长边 PDF](examples/peelplot-a4-long-base.pdf) | [短边 PDF](examples/peelplot-a4-short-base.pdf) |
+| 美式 Letter | [长边 PDF](examples/peelplot-letter-long-base.pdf) | [短边 PDF](examples/peelplot-letter-short-base.pdf) |
+
+先量正反面各一条 100 毫米的线。把有格子的背面朝向自己，文字朝上，对光看透过来的黑点。按 A、B、C、D 四角记录黑点相对中心的位置，每格 1 毫米。向右、向下为正，向左、向上为负。每对数据用英文逗号分隔水平和垂直读数。
+
+```sh
+node print.mjs duplex 1,-0.5 1.5,-0.5 2,-0.5 1.5,-0.5
+```
+
+这个例子需要把背面向右移 1.5 毫米、向上移 0.5 毫米。可继续追加第二张原始样张的四组读数。如果同角两次相差超过 0.5 毫米，或平移后任一方向预计仍会偏差超过 0.5 毫米，命令会提醒检查进纸稳定性。校正范围是每轴正负 4 毫米。
+
+[在线验证工具](https://peelplot.pages.dev/duplex-alignment-test)会把建议的位移直接写进第二份 PDF 的背面。打印验证页时不要再叠加位移。
+
 ## 其他免费工具
 
 - 印前检查可用[图片打印尺寸与 PPI](https://peelplot.pages.dev/print-size-calculator)、[出血及安全区 SVG](https://peelplot.pages.dev/sticker-bleed-calculator)和[100 毫米打印校准方框](https://peelplot.pages.dev/printer-calibration)。

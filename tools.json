@@ -53,6 +53,17 @@
       "priceUSD": 0
     },
     {
+      "id": "duplex",
+      "name": "Duplex alignment test",
+      "url": "https://peelplot.pages.dev/duplex-alignment-test",
+      "task": "Check how far a printer shifts the back of a two-sided card or token.",
+      "input": "Paper size, flip edge and four X/Y readings in mm from the back of one or two test sheets.",
+      "output": "Two-page print test, signed offsets and a verification PDF when a single translation fits.",
+      "control": "Test PDF",
+      "limits": "Use actual size. Read right and down as positive. Corrections up to 4 mm. Variation may rule out a single shift.",
+      "priceUSD": 0
+    },
+    {
       "id": "scale",
       "name": "Printer calibration sheet",
       "url": "https://peelplot.pages.dev/printer-calibration",

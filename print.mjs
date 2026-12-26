@@ -4,11 +4,14 @@ import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import './lib/core.js';
 import './lib/sheet-link.js';
+import './lib/duplex-math.js';
 
 const catalog=JSON.parse(fs.readFileSync(new URL('./tools.json',import.meta.url),'utf8'));
 const guide=[
   'node print.mjs list',
   'node print.mjs show tokens',
+  'node print.mjs duplex 1,-0.5 1.5,-0.5 2,-0.5 1.5,-0.5',
+  'Use four X,Y pairs in mm from the upright back. Repeat A B C D for an optional second sheet.',
   'node print.mjs example a4-round',
   'node print.mjs layout --paper a4 --shape circle --width 50 --gap 2 --margin 6 --qty 100',
   'node print.mjs layout --paper letter --shape rect --unit in --width 2 --height 1 --gap 0.125 --margin 0.25',
@@ -32,6 +35,18 @@ export function run(args){
   const [action,...values]=args;
   if(!action||action==='--help'||action==='help')return guide;
   if(action==='list'&&values.length===0)return catalog.tools.map(({id,name,url,task})=>({id,name,url,task}));
+  if(action==='duplex'){
+    if(![4,8].includes(values.length))throw Error('Supply four X,Y pairs for each of one or two original sheets.');
+    const rows=values.map(pair=>pair.split(','));
+    const result=globalThis.PeelDuplexMath.fit(rows.length===4?[rows]:[rows.slice(0,4),rows.slice(4)]);
+    const apply=['zero','adjust'].includes(result.options);
+    return {status:result.options,sheets:rows.length/4,
+      correctionMM:apply?{right:result.x.shift,down:result.y.shift}:null,
+      worstEstimatedErrorMM:{x:result.x.residual,y:result.y.residual},
+      largestRepeatDifferenceMM:result.repeat,
+      note:apply?'Apply once to the back in its upright orientation. Check a single copy before a run.':'Check feed consistency, scale and flip edge before using an offset.',
+      url:catalog.tools.find(t=>t.id==='duplex').url};
+  }
   if(action==='show'&&values.length===1){
     const tool=catalog.tools.find(t=>t.id===values[0]);
     if(!tool)throw Error('Unknown tool. See node print.mjs list.');

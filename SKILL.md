@@ -1,9 +1,15 @@
 ---
 name: peelplot-print-tools
-description: Calculate the number of round stickers or rectangular labels per sheet, compare grid and staggered or rotated layouts, or prepare a Peelplot preview link. Use for full-sheet printing on A4, A5, US Letter or Legal or to turn a CSV with different quantities per SKU into Code 128 label sheets.
+description: Calculate sticker yields, compare grid and staggered or rotated layouts, prepare a Peelplot link or print Code 128 label sheets from per-SKU CSV quantities. Also use to check double-sided print alignment and calculate back-page offsets from four corner readings.
 ---
 
 # Plan a sticker sheet
+
+## Double-sided cards and game tokens
+
+Use the [correct test sheet](README.md#fix-a-double-sided-print) for the requested paper and flip edge. Use only actual user measurements from the upright reverse, in millimetres. Count right and down as positive. If the measurements are missing, give the matching PDF and instructions. Never substitute the example readings.
+
+Run `node print.mjs duplex` with four separate X,Y pairs in A to D order, optionally followed by four more pairs from a second uncorrected print. Report the signed movement of the back, the largest estimated remaining error on each axis and any repeat difference. If the correction is null, explain the warning. The [verification tool](https://peelplot.pages.dev/duplex-alignment-test) can put a shift on a test print. Apply it only once.
 
 ## Code 128 product labels
 
