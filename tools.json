@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "site": "Peelplot",
+  "home": "https://peelplot.pages.dev/",
+  "repository": "https://github.com/shn7338/peelplot-print-tools",
+  "language": "en",
+  "privacy": "https://peelplot.pages.dev/privacy",
+  "access": "Public browser tools. No account required for the free features. JavaScript is needed for editing and exporting. This file is a read-only directory, not an upload or execution API.",
+  "sharing": "Sheet links contain physical settings only. An image is chosen separately in the editor. Use the generated layout URL for the preview. A copy of a link does not contain a PDF.",
+  "tools": [
+    {
+      "id": "sheet",
+      "name": "Sticker sheet maker",
+      "url": "https://peelplot.pages.dev/",
+      "task": "Arrange up to 12 PNG, JPEG or WebP images on A4, A5, US Letter or US Legal.",
+      "input": "Paper, circle diameter or rectangle size, gap, equal margins, layout and optional artwork.",
+      "output": "One-page PDF or an outline-only test PDF.",
+      "control": "Download PDF",
+      "limits": "Images stay in the browser. Limit 12 MiB each and 36 megapixels in total. Use plain paper to verify fit.",
+      "priceUSD": 0
+    },
+    {
+      "id": "density",
+      "name": "Sticker print size calculator",
+      "url": "https://peelplot.pages.dev/print-size-calculator",
+      "task": "Check if a source image can meet a target print density.",
+      "input": "Pixel dimensions or an image, bounding box in inches and a target PPI.",
+      "output": "Fitted print size and effective PPI.",
+      "control": "Effective print density",
+      "limits": "A 1200 by 900 image in a 4 by 4 inch box fits at 4 by 3 inches and 300 PPI. This does not add detail.",
+      "priceUSD": 0
+    },
+    {
+      "id": "cost",
+      "name": "Sticker cost calculator",
+      "url": "https://peelplot.pages.dev/sticker-cost-calculator?count=15&compare=20",
+      "task": "See whether a higher yield reduces a print run.",
+      "input": "Order quantity, two yields, per-sheet costs, per-item extras and fixed labor.",
+      "output": "Sheet count, spares, total and cost per ordered sticker.",
+      "control": "Cost per ordered sticker",
+      "limits": "At 100 stickers the example compares seven sheets with five. Prices are editable estimates.",
+      "priceUSD": 0
+    },
+    {
+      "id": "scale",
+      "name": "Printer calibration sheet",
+      "url": "https://peelplot.pages.dev/printer-calibration",
+      "task": "Test whether a printer shrinks output or scales axes differently.",
+      "input": "Paper size and the two measured sides of the printed 100 mm square.",
+      "output": "Scale test PDF and X/Y measurements.",
+      "control": "Test PDF",
+      "limits": "Print at actual size before measuring. A difference between axes can require a different correction.",
+      "priceUSD": 0
+    },
+    {
+      "id": "bleed",
+      "name": "Sticker bleed calculator",
+      "url": "https://peelplot.pages.dev/sticker-bleed-calculator",
+      "task": "Plan a trim line, bleed and safe zone.",
+      "input": "Finished size, shape, bleed, safe inset and target PPI.",
+      "output": "Artwork dimensions, pixel requirements and SVG guides.",
+      "control": "SVG guides",
+      "limits": "A 2 inch circle with 0.125 inch bleed per side needs a 2.25 inch canvas or 675 pixels at 300 PPI. Check printer requirements.",
+      "priceUSD": 0
+    },
+    {
+      "id": "sample",
+      "name": "Free printable thank-you stickers",
+      "url": "https://peelplot.pages.dev/free-printable-thank-you-stickers",
+      "task": "Try one original cherry design before committing to a print run.",
+      "input": "A4 or US Letter, or choose the standalone image.",
+      "output": "Ready-to-print PDF or a transparent 1200 by 1200 PNG.",
+      "control": "A4 PDF",
+      "limits": "This is a finished sample. The six-design pack is separate.",
+      "priceUSD": 0
+    },
+    {
+      "id": "tokens",
+      "name": "Tabletop token maker",
+      "url": "https://peelplot.pages.dev/token-maker",
+      "task": "Make numbered counters for a tabletop encounter with built-in pictures or your own portraits.",
+      "input": "Artwork, names, counts, size and round, square or hex bases.",
+      "output": "Printable token PDF, transparent PNG or GM tracker PDF.",
+      "control": "Download PDF",
+      "limits": "The free editor supports eight groups and 24 figures. CSV import and duplex sheets belong to the separate Studio download.",
+      "priceUSD": 0
+    },
+    {
+      "id": "daily",
+      "name": "The Lantern Ferry",
+      "url": "https://peelplot.pages.dev/lantern-ferry?puzzle=daily",
+      "task": "Play or print a river crossing puzzle that changes with the date.",
+      "input": "Choose Classic, Hard or Daily, then select one or two travelers per trip.",
+      "output": "Interactive puzzle and an optional printable PDF with a solution.",
+      "control": "Print puzzle",
+      "limits": "The clock measures trips. A shared date link starts at the beginning of that puzzle.",
+      "priceUSD": 0
+    },
+    {
+      "id": "night",
+      "name": "Night Routes",
+      "url": "https://peelplot.pages.dev/night-routes",
+      "task": "Try four crossings with extra rules or use the printable lessons.",
+      "input": "Select a lesson under Routes. Choose one or two travelers and press Sail.",
+      "output": "Four browser puzzles and free A4 and US Letter PDFs with answers.",
+      "control": "Routes",
+      "limits": "Extra routes are sold separately. Progress uses local browser storage when available.",
+      "priceUSD": 0
+    }
+  ],
+  "examples": [
+    {
+      "id": "a4-round",
+      "tool": "sheet",
+      "input": {
+        "paper": "a4",
+        "shape": "circle",
+        "unit": "mm",
+        "width": 50,
+        "gap": 2,
+        "margin": 6
+      },
+      "settings": {
+        "paper": "a4",
+        "shape": "circle",
+        "unit": "mm",
+        "width": 50,
+        "gap": 2,
+        "margin": 6,
+        "layout": "best",
+        "lines": "1"
+      },
+      "url": "https://peelplot.pages.dev/#sheet=1&paper=a4&shape=circle&unit=mm&width=50&gap=2&margin=6&layout=best&lines=1",
+      "perSheet": 20,
+      "grid": 15,
+      "best": 20
+    },
+    {
+      "id": "letter-labels",
+      "tool": "sheet",
+      "input": {
+        "paper": "letter",
+        "shape": "rect",
+        "unit": "in",
+        "width": 2,
+        "height": 1,
+        "gap": 0.125,
+        "margin": 0.25
+      },
+      "settings": {
+        "paper": "letter",
+        "shape": "rect",
+        "unit": "in",
+        "width": 2,
+        "height": 1,
+        "gap": 0.125,
+        "margin": 0.25,
+        "layout": "best",
+        "lines": "1"
+      },
+      "url": "https://peelplot.pages.dev/#sheet=1&paper=letter&shape=rect&unit=in&width=2&height=1&gap=0.125&margin=0.25&layout=best&lines=1",
+      "perSheet": 35,
+      "grid": 27,
+      "best": 35
+    },
+    {
+      "id": "a5-round",
+      "tool": "sheet",
+      "input": {
+        "paper": "a5",
+        "shape": "circle",
+        "unit": "mm",
+        "width": 35,
+        "gap": 2,
+        "margin": 5
+      },
+      "settings": {
+        "paper": "a5",
+        "shape": "circle",
+        "unit": "mm",
+        "width": 35,
+        "gap": 2,
+        "margin": 5,
+        "layout": "best",
+        "lines": "1"
+      },
+      "url": "https://peelplot.pages.dev/#sheet=1&paper=a5&shape=circle&unit=mm&width=35&gap=2&margin=5&layout=best&lines=1",
+      "perSheet": 18,
+      "grid": 15,
+      "best": 18
+    }
+  ],
+  "downloads": [
+    {
+      "parent": "night",
+      "name": "Night Routes lessons on A4",
+      "format": "application/pdf",
+      "pages": 4,
+      "url": "https://peelplot.pages.dev/assets/night-lessons-a4.pdf"
+    },
+    {
+      "parent": "night",
+      "name": "Night Routes lessons on US Letter",
+      "format": "application/pdf",
+      "pages": 4,
+      "url": "https://peelplot.pages.dev/assets/night-lessons-letter.pdf"
+    }
+  ],
+  "optionalPurchases": [
+    {
+      "product": "Tiny Shop",
+      "minimumUSD": 5,
+      "delivery": "Manual email delivery after PayPal payment is confirmed.",
+      "details": "https://peelplot.pages.dev/thank-you-stickers"
+    },
+    {
+      "product": "Token Press Studio",
+      "minimumUSD": 9,
+      "delivery": "Offline download from itch.io.",
+      "details": "https://shenhaonan.itch.io/token-press-studio"
+    },
+    {
+      "product": "Night Routes expansion",
+      "minimumUSD": 4,
+      "delivery": "Offline download from itch.io.",
+      "details": "https://shenhaonan.itch.io/lantern-ferry-night-routes"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Peelplot
+
+> Free web tools for laying out stickers and tabletop tokens, checking print dimensions, and printing logic puzzles.
+
+Public browser tools. No account required for the free features. JavaScript is needed for editing and exporting. This file is a read-only directory, not an upload or execution API.
+
+Sheet links contain physical settings only. An image is chosen separately in the editor. Use the generated layout URL for the preview. A copy of a link does not contain a PDF.
+
+## Free tools
+
+- [Sticker sheet maker](https://peelplot.pages.dev/) — Arrange up to 12 PNG, JPEG or WebP images on A4, A5, US Letter or US Legal. One-page PDF or an outline-only test PDF.
+- [Sticker print size calculator](https://peelplot.pages.dev/print-size-calculator) — Check if a source image can meet a target print density. Fitted print size and effective PPI.
+- [Sticker cost calculator](https://peelplot.pages.dev/sticker-cost-calculator?count=15&compare=20) — See whether a higher yield reduces a print run. Sheet count, spares, total and cost per ordered sticker.
+- [Printer calibration sheet](https://peelplot.pages.dev/printer-calibration) — Test whether a printer shrinks output or scales axes differently. Scale test PDF and X/Y measurements.
+- [Sticker bleed calculator](https://peelplot.pages.dev/sticker-bleed-calculator) — Plan a trim line, bleed and safe zone. Artwork dimensions, pixel requirements and SVG guides.
+- [Free printable thank-you stickers](https://peelplot.pages.dev/free-printable-thank-you-stickers) — Try one original cherry design before committing to a print run. Ready-to-print PDF or a transparent 1200 by 1200 PNG.
+- [Tabletop token maker](https://peelplot.pages.dev/token-maker) — Make numbered counters for a tabletop encounter with built-in pictures or your own portraits. Printable token PDF, transparent PNG or GM tracker PDF.
+- [The Lantern Ferry](https://peelplot.pages.dev/lantern-ferry?puzzle=daily) — Play or print a river crossing puzzle that changes with the date. Interactive puzzle and an optional printable PDF with a solution.
+- [Night Routes](https://peelplot.pages.dev/night-routes) — Try four crossings with extra rules or use the printable lessons. Four browser puzzles and free A4 and US Letter PDFs with answers.
+
+## Tested layouts
+
+- [a4-round](https://peelplot.pages.dev/#sheet=1&paper=a4&shape=circle&unit=mm&width=50&gap=2&margin=6&layout=best&lines=1) — 15 on a grid and 20 with Best fit.
+- [letter-labels](https://peelplot.pages.dev/#sheet=1&paper=letter&shape=rect&unit=in&width=2&height=1&gap=0.125&margin=0.25&layout=best&lines=1) — 27 on a grid and 35 with Best fit.
+- [a5-round](https://peelplot.pages.dev/#sheet=1&paper=a5&shape=circle&unit=mm&width=35&gap=2&margin=5&layout=best&lines=1) — 15 on a grid and 18 with Best fit.
+
+## Free lesson sheets
+
+- [Night Routes lessons on A4](https://peelplot.pages.dev/assets/night-lessons-a4.pdf) — Four pages including solutions.
+- [Night Routes lessons on US Letter](https://peelplot.pages.dev/assets/night-lessons-letter.pdf) — Four pages including solutions.
+
+## Reference
+
+- [Machine-readable directory](https://peelplot.pages.dev/tools.json) — Inputs, outputs, limits, examples and separate paid products.
+- [GitHub guide](https://github.com/shn7338/peelplot-print-tools) — Example links and a local layout calculator.
+- [Privacy](https://peelplot.pages.dev/privacy) — Local artwork, site traffic, advertising and payment services.
