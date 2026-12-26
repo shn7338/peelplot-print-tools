@@ -42,6 +42,17 @@
       "priceUSD": 0
     },
     {
+      "id": "labels",
+      "name": "Barcode label maker",
+      "url": "https://peelplot.pages.dev/barcode-label-maker",
+      "task": "Print different quantities of each SKU as internal Code 128 labels.",
+      "input": "SKU, Qty and optional Name as CSV or spreadsheet cells. Select A4 or US Letter stock and check the pitch.",
+      "output": "Printable label PDF or an alignment test PDF.",
+      "control": "Download PDF",
+      "limits": "Up to 200 rows and 1,000 labels. Preserve leading zeros. No retail identifier is issued. Use a plain paper test.",
+      "priceUSD": 0
+    },
+    {
       "id": "scale",
       "name": "Printer calibration sheet",
       "url": "https://peelplot.pages.dev/printer-calibration",

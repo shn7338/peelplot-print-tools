@@ -22,6 +22,37 @@
 
 The calculator checks a set of arrangements. It cannot guarantee an optimal packing or alignment with pre-cut labels. The counts assume plain sheets and the margins shown.
 
+## Print a different number of labels for each SKU
+
+[Barcode label maker](https://peelplot.pages.dev/barcode-label-maker) · [How to set up the spreadsheet](https://peelplot.pages.dev/print-labels-by-quantity) · [Sample CSV](examples/inventory.csv) · [21 labels on A4](examples/inventory.pdf) · [Alignment test](examples/alignment.pdf)
+
+Eight pine soaps, seven balms and six oils fill one 21-up sheet. Keep the SKU column as text so `000032` stays intact. These Code 128 symbols carry internal inventory IDs. They do not assign a retail product identifier.
+
+```csv
+SKU,Qty,Name
+PINE-01,8,Pine soap
+F-204,7,Fern balm
+000032,6,Sage oil
+```
+
+The [web editor](https://peelplot.pages.dev/barcode-label-maker) handles local CSV files and pasted cells. For unattended offline use, the following Node.js commands create a numbered proof and a printable PDF in new files. No install or external service is required.
+
+```sh
+node batch.mjs a4 examples/inventory.csv test-sheet.pdf --proof
+node batch.mjs a4 examples/inventory.csv my-labels.pdf
+```
+
+| Stock | Labels | Width × height | Horizontal pitch |
+| --- | ---: | --- | --- |
+| `a4` | 21 | 63.5 × 38.1 mm | 66.04 mm |
+| `letter` | 30 | 2.625 × 1 in | 2.75 in |
+| `narrow` | 30 | 2.5935 × 1 in | 2.7335 in |
+| `cut` | 24 | 60 × 32 mm | 64 mm |
+
+Use `--first 4` to start at the fourth position. Use `--x -1 --y 0.5` for a 1 mm left shift and a 0.5 mm downward shift. Print a plain-paper proof at actual size, check the spacing and scan a few test labels before a larger run. Use fresh stock as directed by the manufacturer.
+
+CSV and TSV inputs support 200 product rows, 1,000 copies in total and a 96 KiB file limit. Use printable ASCII for SKUs. Long codes that would produce narrow bars are rejected. The CLI accepts ASCII captions. Use the browser for other writing systems. The CLI prints counts without listing product data. The PDF contains the actual labels and should stay private when the source is private.
+
 ## Pick a tool by the job
 
 | Task | Free result |
@@ -67,4 +98,4 @@ The last calculation returns `perSheet` 20, `grid` 15, `best` 20, five sheets, z
 
 The web tools above work without an account. Images are processed in your browser. The site uses hosting and analytics services and some pages have advertising placements. See the [privacy details](https://peelplot.pages.dev/privacy).
 
-This repository contains the independent layout calculator, directory, examples and tests. Separate paid downloads include extra artwork, offline token features and 24 more puzzles. Those files are sold separately and are unnecessary for these examples. The guide, calculations and illustrations were developed with AI assistance.
+This repository contains the layout calculator, Code 128 PDF generator, directory, examples and tests. Separate paid downloads include extra artwork, offline token features and 24 more puzzles. Those files are sold separately and are unnecessary for these examples. The guide, calculations and illustrations were developed with AI assistance.

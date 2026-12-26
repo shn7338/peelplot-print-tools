@@ -20,6 +20,21 @@
 2. **Best fit** 会尝试错排圆形或旋转部分矩形。如果标签都要同一朝向，选 **Grid**。工具只比较有限种排列，预切标签纸还要核对刀模。
 3. 点 **Test PDF** 下载轮廓样张，点 **Download PDF** 导出带图版本。用 **Share layout** 可以分享尺寸和排版，链接不含原图、文件名或订单数量。
 
+## 同一张纸上印不同数量的商品条码
+
+[打开条码标签工具](https://peelplot.pages.dev/barcode-label-maker) · [操作示例](https://peelplot.pages.dev/print-labels-by-quantity) · [示例 CSV](examples/inventory.csv) · [排版 PDF](examples/inventory.pdf) · [对齐试印页](examples/alignment.pdf)
+
+松木皂 8 枚、香膏 7 枚、精油 6 枚，正好印满一张 21 格 A4。第一列填 SKU，第二列填数量，第三列可填品名。把 SKU 列设为文本，保留 `000032` 开头的零。这里的 Code 128 用于内部库存管理，不会分配商品零售编码。
+
+网页可以直接粘贴表格，中文品名由设备字体渲染。也可用 Node.js 离线生成英文标签。下面的命令按顺序生成对齐试印页和正式标签，遇到同名文件会停止。
+
+```sh
+node batch.mjs a4 examples/inventory.csv test-sheet.pdf --proof
+node batch.mjs a4 examples/inventory.csv my-labels.pdf
+```
+
+纸型可选 `a4`、`letter`、`narrow`、`cut`。两种美式信纸都是 30 格，横向间距分别为 2.75 和 2.7335 英寸。先用普通纸按 100% 打印，核对标签位置，抽扫条码再批量打印。输入限 96 KiB、200 行商品和 1,000 枚标签。SKU 使用可打印 ASCII 字符。PDF 含有商品信息，请自行妥善保管。
+
 ## 其他免费工具
 
 - 印前检查可用[图片打印尺寸与 PPI](https://peelplot.pages.dev/print-size-calculator)、[出血及安全区 SVG](https://peelplot.pages.dev/sticker-bleed-calculator)和[100 毫米打印校准方框](https://peelplot.pages.dev/printer-calibration)。

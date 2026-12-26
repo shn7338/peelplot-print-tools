@@ -27,7 +27,7 @@ test('quantities stay out of links and partial sheets round up',()=>{
 test('the human and machine directories link to the same free tools',()=>{
   const listing=run(['list']);
   const text=fs.readFileSync(new URL('./llms.txt',import.meta.url),'utf8');
-  assert.equal(listing.length,9);
+  assert.equal(listing.length,10);
   for(const x of listing){
     const details=run(['show',x.id]);
     assert.equal(details.priceUSD,0);
@@ -36,6 +36,27 @@ test('the human and machine directories link to the same free tools',()=>{
   }
   assert.equal(run(['show','night']).downloads.length,2);
 });
+test('the sample matches both published PDFs and keeps leading zeroes',async()=>{
+  await import('./lib/batch.js');
+  await import('./lib/batch-pdf.js');
+  const source=name=>fs.readFileSync(new URL('./examples/'+name,import.meta.url));
+  const job=BatchLabels.plan(source('inventory.csv').toString('utf8'));
+  assert.equal(job.count,21);
+  assert.equal(job.items[2].sku,'000032');
+  assert.deepEqual(Buffer.from(batchPDF(job)),source('inventory.pdf'));
+  assert.deepEqual(Buffer.from(batchPDF(job,true)),source('alignment.pdf'));
+  assert.equal(run(['show','labels']).url,'https://peelplot.pages.dev/barcode-label-maker');
+});
+test('the CLI refuses overwrites, unexpected files and unknown options',async()=>{
+  const {make}=await import('./batch.mjs');
+  const input=fileURLToPath(new URL('./examples/inventory.csv',import.meta.url));
+  const output=fileURLToPath(new URL('./examples/inventory.pdf',import.meta.url));
+  assert.throws(()=>make(['a4',input,output]),{code:'EEXIST'});
+  assert.throws(()=>make(['a4',input,input]));
+  assert.throws(()=>make(['a4',input,output,'--first','1','--first','2']),/batch.mjs/);
+  assert.throws(()=>make(['a4',input,output,'--first','26']),/position/);
+});
+
 test('unsupported inputs and duplicates are rejected',()=>{
   for(const extra of ['--qty 0','--qty 1000001','--qty 4.5','--qty -5','--width 15','--unit cm','--art local.jpg','--layout auto','--lines true','--height 10','--paper','--__proto__ z']){
     assert.throws(()=>run([...example,...extra.split(' ')]));

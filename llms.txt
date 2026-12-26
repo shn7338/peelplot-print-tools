@@ -11,6 +11,7 @@ Sheet links contain physical settings only. An image is chosen separately in the
 - [Sticker sheet maker](https://peelplot.pages.dev/) — Arrange up to 12 PNG, JPEG or WebP images on A4, A5, US Letter or US Legal. One-page PDF or an outline-only test PDF.
 - [Sticker print size calculator](https://peelplot.pages.dev/print-size-calculator) — Check if a source image can meet a target print density. Fitted print size and effective PPI.
 - [Sticker cost calculator](https://peelplot.pages.dev/sticker-cost-calculator?count=15&compare=20) — See whether a higher yield reduces a print run. Sheet count, spares, total and cost per ordered sticker.
+- [Barcode label maker](https://peelplot.pages.dev/barcode-label-maker) — Print different quantities of each SKU as internal Code 128 labels. Printable label PDF or an alignment test PDF.
 - [Printer calibration sheet](https://peelplot.pages.dev/printer-calibration) — Test whether a printer shrinks output or scales axes differently. Scale test PDF and X/Y measurements.
 - [Sticker bleed calculator](https://peelplot.pages.dev/sticker-bleed-calculator) — Plan a trim line, bleed and safe zone. Artwork dimensions, pixel requirements and SVG guides.
 - [Free printable thank-you stickers](https://peelplot.pages.dev/free-printable-thank-you-stickers) — Try one original cherry design before committing to a print run. Ready-to-print PDF or a transparent 1200 by 1200 PNG.

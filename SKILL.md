@@ -1,9 +1,19 @@
 ---
 name: peelplot-print-tools
-description: Calculate the number of round stickers or rectangular labels per sheet, compare grid and staggered or rotated layouts, or prepare a Peelplot preview link. Use for full-sheet printing on A4, A5, US Letter or Legal with known physical dimensions.
+description: Calculate the number of round stickers or rectangular labels per sheet, compare grid and staggered or rotated layouts, or prepare a Peelplot preview link. Use for full-sheet printing on A4, A5, US Letter or Legal or to turn a CSV with different quantities per SKU into Code 128 label sheets.
 ---
 
 # Plan a sticker sheet
+
+## Code 128 product labels
+
+For a user-provided CSV or TSV with SKU, Qty and an optional Name, use [the label guide](README.md#print-a-different-number-of-labels-for-each-sku) to match the actual paper, label size and pitch. This workflow creates internal inventory labels. It cannot issue retail IDs. Preserve leading zeroes and report invalid rows without guessing a corrected value.
+
+For ASCII product captions and a local file, `node batch.mjs a4 INPUT.csv OUTPUT.pdf` creates a new PDF. Replace `a4` with the matched stock. Use `--proof` for a numbered alignment test. Choose a new output path to avoid replacement. Report the returned sheet and copy counts and suggest an actual-size test. Keep the source and resulting PDF with the user.
+
+For non-ASCII captions, use the [web editor](https://peelplot.pages.dev/barcode-label-maker). Its sample is for demonstration only. A URL does not contain an inventory list.
+
+## Round and rectangular stickers
 
 Start from the paper, finished size, gap between cut edges and equal margin on all four sides. For circles use the diameter. For rectangles use width and height. Do not substitute bleed size for finished size. Keep all distances in one unit.
 
