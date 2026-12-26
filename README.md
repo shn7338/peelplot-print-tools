@@ -37,6 +37,8 @@ The calculator checks a set of arrangements. It cannot guarantee an optimal pack
 
 ## Browser agents and local scripts
 
+For an agent that supports local skills, [SKILL.md](SKILL.md) describes how to plan a print run with this calculator. The skill uses the files in this repository. It can calculate a yield without opening a website or reading your images.
+
 The [live JSON directory](https://peelplot.pages.dev/tools.json) lists each task, accepted inputs, visible controls, outputs, limits, examples and direct URLs. A [short Markdown guide](https://peelplot.pages.dev/llms.txt) is also available. Both are static files. A text-only reader can return a prepared link. Rendering a sheet or saving a new PDF requires a browser with JavaScript.
 
 For a custom size, use Node.js 18 or newer in a checkout of this repository. There are no packages to install. The local calculator uses the same layout code as the editor. It makes no network requests.

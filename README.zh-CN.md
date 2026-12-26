@@ -28,6 +28,8 @@
 
 ## 给浏览器 Agent 和本地脚本
 
+支持本地技能的 Agent 可以查看 [SKILL.md](SKILL.md)，按成品尺寸和间距计算用纸张数。运行时保留整个仓库即可，无需读取用户的图片。
+
 [在线 JSON 目录](https://peelplot.pages.dev/tools.json)列出每个工具的功能、输入、输出、限制、示例和按钮名。也有[纯文本目录](https://peelplot.pages.dev/llms.txt)。两者都可直接读取。生成新 PDF 需要支持 JavaScript 的浏览器。分享时请保留网址中以 `#sheet=1` 开头的参数。
 
 在仓库目录使用 Node.js 18 或更新版本即可离线计算，无需安装其他包。
